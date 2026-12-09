@@ -77,12 +77,24 @@ export default function ContactPage() {
                   Phone
                 </p>
 
-                <a
-                  href="tel:+254729325439"
-                  className="mt-2 block text-xl font-semibold transition hover:text-cyan-300"
-                >
-                  +254 729 325 439
-                </a>
+                
+<div className="mt-2 space-y-2">
+  <a href="tel:+254707674683" className="block text-xl font-semibold">
+    +254 707 674 683
+  </a>
+
+  <a href="tel:+254704767063" className="block text-xl font-semibold">
+    +254 704 767 063
+  </a>
+
+  <div className="pt-2">
+    <p className="text-sm text-gray-500">Secondary Contact</p>
+    <a href="tel:+254729325439" className="block text-base font-medium">
+      +254 729 325 439
+    </a>
+  </div>
+</div>
+
               </div>
 
               <div>

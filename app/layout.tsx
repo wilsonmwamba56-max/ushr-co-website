@@ -46,6 +46,8 @@ const navigation = [
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Experience", href: "/experience" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Feedback", href: "/feedback" },
   { name: "Contact", href: "/contact" },
 ];
 
