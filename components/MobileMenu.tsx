@@ -21,7 +21,7 @@ export default function MobileMenu() {
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        aria-controls="ushr-mobile-menu"
+        aria-controls="protocol-mobile-menu"
         onClick={() => setOpen(!open)}
         className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 text-white"
       >
@@ -32,7 +32,7 @@ export default function MobileMenu() {
 
       {open && (
         <nav
-          id="ushr-mobile-menu"
+          id="protocol-mobile-menu"
           aria-label="Mobile navigation"
           className="absolute left-0 right-0 top-full z-50 border-t border-white/10 bg-[#07111f] px-6 py-6 shadow-2xl"
         >

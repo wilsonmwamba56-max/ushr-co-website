@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+
 const services = [
   {
     number: "01",
@@ -27,7 +32,58 @@ const stats = [
   { value: "100%", label: "Guest-focused service" },
 ];
 
+type HomeContent = {
+  heroTitle: string;
+  heroHighlight: string;
+  heroDescription: string;
+  aboutTitle: string;
+  aboutDescription: string;
+  posterImage: string;
+  videoPath: string;
+  contactEmail: string;
+  contactPhone: string;
+};
+
+const defaultHomeContent: HomeContent = {
+  heroTitle: "Excellence at every entrance.",
+  heroHighlight: "USHERING • PROTOCOL • EVENTS",
+  heroDescription:
+    "Professional ushering, protocol and event hospitality services in Kenya.",
+  aboutTitle: "We understand that first impressions matter.",
+  aboutDescription:
+    "We create professional, welcoming and well-coordinated guest experiences.",
+  posterImage: "/images/about-team.png",
+  videoPath: "/videos/protocol-kenya-showcase.mp4",
+  contactEmail: "info@protocolkenya.co.ke",
+  contactPhone: "+254 707 674 683",
+};
 export default function Home() {
+    const [homeContent, setHomeContent] =
+    useState<HomeContent>(defaultHomeContent);
+
+  useEffect(() => {
+    async function loadPublishedContent() {
+      const supabase = createClient();
+
+      const { data, error } = await supabase
+        .from("website_page_revisions")
+        .select("content")
+        .eq("page_slug", "home")
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (!error && data?.content) {
+        setHomeContent({
+          ...defaultHomeContent,
+          ...(data.content as Partial<HomeContent>),
+        });
+      }
+    }
+
+    loadPublishedContent();
+  }, []);
   return (
     <main className="min-h-screen bg-[#07111f] text-white">
       
@@ -47,23 +103,17 @@ export default function Home() {
             <div className="mb-7 flex items-center gap-3">
               <span className="h-px w-12 bg-cyan-400" />
               <span className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">
-                USHERING • PROTOCOL • EVENTS
+              {homeContent.heroHighlight}
               </span>
             </div>
 
             <h1 className="max-w-4xl text-5xl font-black leading-[0.95] tracking-[-0.055em] sm:text-6xl lg:text-8xl">
-              Excellence
-              <br />
-              <span className="text-white/35">at every</span>
-              <br />
-              entrance.
+              {homeContent.heroTitle}
             </h1>
 
             <p className="mt-8 max-w-xl text-base leading-8 text-white/60 sm:text-lg">
-              Protocol Kenya delivers refined ushering, protocol and event staffing
-              solutions designed to make every guest feel welcomed, valued and
-              professionally attended to.
-            </p>
+  {homeContent.heroDescription}
+</p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
@@ -143,24 +193,21 @@ export default function Home() {
               Who we are
             </div>
 
-            <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-              We understand that
-              <span className="text-white/35"> first impressions matter.</span>
-            </h2>
+           <h2 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+  {homeContent.aboutTitle}
+</h2>
           </div>
 
           <div>
             <p className="text-lg leading-8 text-white/60">
-              Protocol Kenya is a professional ushering and protocol company built
-              around one simple idea: exceptional events require exceptional
-              people.
-            </p>
+  {homeContent.aboutDescription}
+</p>
 
-            <p className="mt-6 leading-8 text-white/45">
-              From the first greeting at the entrance to the final farewell,
-              our teams bring confidence, courtesy, coordination and attention
-              to detail to every engagement.
-            </p>
+<p className="mt-6 leading-8 text-white/45">
+  From the first greeting at the entrance to the final farewell,
+  our teams bring confidence, courtesy, coordination and attention
+  to detail to every engagement.
+</p>
 
             <a
               href="#contact"
@@ -197,11 +244,11 @@ export default function Home() {
         playsInline
         controls
         preload="metadata"
-        poster="/images/about-team.png"
+        poster={homeContent.posterImage}
         className="aspect-video w-full object-cover"
       >
         <source
-          src="/videos/protocol-kenya-showcase.mp4"
+          src={homeContent.videoPath}
           type="video/mp4"
         />
         Your browser does not support video playback.
@@ -313,14 +360,14 @@ export default function Home() {
 
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <a
-                href="mailto:hello@protocol-kenya.com"
+               href={`mailto:${homeContent.contactEmail}`}
                 className="rounded-full bg-cyan-300 px-8 py-4 text-sm font-black text-[#07111f] transition hover:bg-white"
               >
                 Get in touch
               </a>
 
               <a
-                href="tel:+254700000000"
+                href={`tel:${homeContent.contactPhone.replace(/\s/g, "")}`}
                 className="rounded-full border border-white/15 px-8 py-4 text-sm font-bold transition hover:bg-white/5"
               >
                 Call Protocol Kenya

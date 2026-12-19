@@ -1,9 +1,23 @@
+"use client";
 import Link from "next/link";
-
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import Image from "next/image";
 
 
-const services = [
+type ServiceItem = {
+  number: string;
+  title: string;
+  image: string;
+  description: string;
+};
+
+type ServicesContent = {
+  services: ServiceItem[];
+};
+
+const defaultServicesContent: ServicesContent = {
+  services: [
   {
     number: "01",
     title: "Professional Ushering",
@@ -70,17 +84,37 @@ const services = [
     "Warm and professional guest reception services, including welcoming attendees, registration, check-in assistance, guest information and guiding visitors to their designated areas.",
 },
 
-];
-
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Discover Protocol Kenya, our approach to professional ushering, event hospitality and protocol services in Kenya.",
+  ],
 };
 
+
 export default function ServicesPage() {
+    const [content, setContent] =
+    useState<ServicesContent>(defaultServicesContent);
+
+  useEffect(() => {
+    async function loadPublishedContent() {
+      const supabase = createClient();
+
+      const { data, error } = await supabase
+        .from("website_page_revisions")
+        .select("content")
+        .eq("page_slug", "services")
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (!error && data?.content) {
+        setContent({
+          ...defaultServicesContent,
+          ...(data.content as Partial<ServicesContent>),
+        });
+      }
+    }
+
+    loadPublishedContent();
+  }, []);
   return (
     <main className="min-h-screen bg-[#07111f] text-white">
       
@@ -123,7 +157,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
+           {content.services.map((service) => (
               <div
                 key={service.number}
                 className="group bg-[#0b1829] p-8 transition duration-300 hover:bg-[#102238] sm:p-10"
