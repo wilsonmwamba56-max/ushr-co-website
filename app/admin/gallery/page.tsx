@@ -250,56 +250,64 @@ async function togglePublish(photo: Photo) {
         </header>
 
         <section className="bg-white rounded-2xl shadow-sm p-6 mb-8">
-          <h2 className="text-xl font-bold mb-5">
+          <h2 className="text-xl font-bold mb-5 text-slate-900">
             Add a New Picture
           </h2>
 
           <form onSubmit={handleUpload} className="space-y-4">
             <div>
-              <label className="block font-medium mb-2">
-                Picture title
-              </label>
+              <label className="block font-medium mb-2 text-slate-900">
+  Picture title
+</label>
               <input
-                required
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Corporate Guest Reception"
-                className="w-full border rounded-lg p-3"
-              />
+  required
+  value={title}
+  onChange={(e) => setTitle(e.target.value)}
+  placeholder="e.g. Corporate Guest Reception"
+  style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
+  className="w-full border border-slate-300 rounded-lg p-3 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none"
+/>
+              
             </div>
 
             <div>
-              <label className="block font-medium mb-2">
+              <label className="block font-medium mb-2 text-slate-900">
                 Picture category
               </label>
              
 <select
   value={category}
   onChange={(e) => setCategory(e.target.value)}
-  className="w-full border rounded-lg p-3"
+  style={{
+    color: "#0f172a",
+    backgroundColor: "#ffffff",
+    WebkitTextFillColor: "#0f172a",
+  }}
+  className="block w-full border border-slate-300 rounded-lg p-3"
 >
-  <option>Hospitality</option>
-  <option>Guest Reception</option>
-  <option>Crowd Control</option>
-  <option>Corporate Events</option>
-  <option>Special Events</option>
-  <option>Protocol & VIP Services</option>
+  <option value="Hospitality">Hospitality</option>
+  <option value="Guest Reception">Guest Reception</option>
+  <option value="Crowd Control">Crowd Control</option>
+  <option value="Corporate Events">Corporate Events</option>
+  <option value="Special Events">Special Events</option>
+  <option value="Protocol & VIP Services">Protocol & VIP Services</option>
 </select>
 
             </div>
 
             <div>
-              <label className="block font-medium mb-2">
-                Choose picture
-              </label>
+              <label className="block font-medium mb-2 text-slate-900">
+  Choose picture
+</label>
               <input
-                id="gallery-file"
-                type="file"
-                accept="image/*"
-                required
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-                className="w-full border rounded-lg p-3"
-              />
+  id="gallery-file"
+  type="file"
+  accept="image/*"
+  required
+  onChange={(e) => setFile(e.target.files?.[0] || null)}
+  style={{ color: "#0f172a", backgroundColor: "#ffffff" }}
+  className="block w-full border border-slate-300 rounded-lg p-3 file:mr-4 file:rounded-md file:border-0 file:bg-blue-700 file:px-4 file:py-2 file:font-semibold file:text-white"
+/>
               <p className="text-sm text-slate-500 mt-2">
                 Maximum file size: 8 MB.
               </p>
@@ -308,7 +316,7 @@ async function togglePublish(photo: Photo) {
             <button
               type="submit"
               disabled={uploading}
-              className="bg-slate-900 text-white rounded-lg px-6 py-3 font-semibold disabled:opacity-50"
+              className="bg-blue-700 hover:bg-blue-800 text-white rounded-lg px-6 py-3 font-semibold transition disabled:opacity-50"
             >
               {uploading ? "Uploading..." : "Upload Picture"}
             </button>
@@ -348,9 +356,10 @@ async function togglePublish(photo: Photo) {
       />
 
       <div className="p-4">
-        <h3 className="font-bold text-lg">{photo.title}</h3>
-        <p className="text-sm text-slate-500">{photo.category}</p>
-
+        <h3 className="font-bold text-lg text-slate-900">
+  {photo.title}
+</h3>
+       <p className="text-sm text-slate-600">{photo.category}</p>
         <p className={`mt-3 text-sm font-semibold ${
           photo.is_published ? "text-green-600" : "text-amber-600"
         }`}>
@@ -359,11 +368,11 @@ async function togglePublish(photo: Photo) {
 
         <button
           onClick={() => togglePublish(photo)}
-          className={`mt-3 w-full rounded-lg p-3 font-semibold text-white ${
-            photo.is_published
-              ? "bg-amber-600 hover:bg-amber-700"
-              : "bg-green-600 hover:bg-green-700"
-          }`}
+          className={`mt-3 w-full rounded-lg p-3 font-semibold text-white transition ${
+  photo.is_published
+    ? "bg-slate-800 hover:bg-slate-900"
+    : "bg-blue-700 hover:bg-blue-800"
+}`}
         >
           {photo.is_published ? "Unpublish Photo" : "Publish Photo"}
         </button>
