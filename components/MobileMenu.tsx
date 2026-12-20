@@ -9,6 +9,9 @@ const links = [
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Experience", href: "/experience" },
+  { name: "Directors", href: "/directors" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "Feedback", href: "/feedback" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -16,7 +19,7 @@ export default function MobileMenu() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="relative md:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}

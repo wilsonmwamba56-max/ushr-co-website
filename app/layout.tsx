@@ -41,11 +41,13 @@ export const metadata: Metadata = {
   },
 };
 
+
 const navigation = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Experience", href: "/experience" },
+  { name: "Directors", href: "/directors" },
   { name: "Gallery", href: "/gallery" },
   { name: "Feedback", href: "/feedback" },
   { name: "Contact", href: "/contact" },

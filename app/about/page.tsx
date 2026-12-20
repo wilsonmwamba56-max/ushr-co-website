@@ -144,8 +144,8 @@ export default function AboutPage() {
 </p>
         </div>
 
-        <div className="rounded-3xl border border-pink-500/20 bg-white/5 p-8">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-pink-400">
+        <div className="rounded-3xl border border-cyan-400/20 bg-white/5 p-8">
+          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-cyan-400">
             OUR VISION
           </p>
 
