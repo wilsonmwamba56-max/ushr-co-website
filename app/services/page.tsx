@@ -172,17 +172,16 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
-{/* SERVICE IMAGE */}
+
 <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-2xl">
-  <Image
+  <img
     src={service.image}
     alt={`${service.title} illustration`}
-    fill
-    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-    className="object-cover transition-transform duration-500 group-hover:scale-105"
+    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
   />
   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07111f]/40 to-transparent" />
 </div>
+
 
 
                 <h3 className="text-2xl font-bold">
